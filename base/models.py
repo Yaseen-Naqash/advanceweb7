@@ -42,6 +42,9 @@ class Cart(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
+class CartItem(models.Model):
+    product = models.ForeignKey('Product', null=True, on_delete=models.SET_NULL)
+    quantity = models.IntegerField(default=1, null=True)
 
 
 class Property(models.Model):
@@ -58,3 +61,4 @@ class Comment(models.Model):
 class ProductImage(models.Model):
     image = models.ImageField(upload_to='productsImages', null=True)
     # product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
+
