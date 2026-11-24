@@ -23,7 +23,7 @@ class Product(models.Model):
     percentageDiscount = models.IntegerField(null=True, default=0)
     image = models.ImageField(upload_to='productsImages', null=True, blank=True)
     # pdf = models.FileField(upload_to='files', null=True)
-    
+    category = models.ForeignKey('Category', on_delete=models.SET_NULL, null=True)
     images = models.ManyToManyField('ProductImage')
 
     def __str__(self):
@@ -62,3 +62,11 @@ class ProductImage(models.Model):
     image = models.ImageField(upload_to='productsImages', null=True)
     # product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
 
+class Category(models.Model):
+    title = models.CharField(max_length=127, null=True)
+    image = models.ImageField(upload_to='Categories', null=True, blank=True)
+
+
+class Banner(models.Model):
+    title = models.CharField(max_length=127, null=True)
+    image = models.ImageField(upload_to='Banners', null=True, blank=True)

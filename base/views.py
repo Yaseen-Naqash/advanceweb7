@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Product
+from .models import Product, Category, Banner
 # Create your views here.
 def testFunction(request):
 
@@ -26,8 +26,15 @@ def testFunction(request):
 def home(request):
 
     products = Product.objects.all()
+    categories = Category.objects.all()
+
+    banner = Banner.objects.all().last()
+    
+
     context = {
-        'products': products
+        'products': products,
+        'categories': categories,
+        'banner':banner,
     }
     
     return render(request, 'home.html', context)

@@ -32,7 +32,6 @@
 </header>
 
 <main>
-    {{ products }}
 
   <!-- Hero Section -->
   <section class="hero">
@@ -46,8 +45,17 @@
         </button>
       </div>
       <div class="hero-image">
+
+        {% if banner %}
         <!-- Image from Unsplash: stylish model in urban fashion -->
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1974&auto=format&fit=crop" alt="مدل با استایل مدرن" loading="eager">
+
+        <img src="{{banner.image.url}}" alt="مدل با استایل مدرن" loading="eager">
+
+        {% else %}
+        
+        <img src="{% static 'assets/noimage.webp' %}" alt="مدل با استایل مدرن" loading="eager">
+
+        {% endif %}
       </div>
     </div>
   </section>
@@ -58,21 +66,19 @@
       <h2 class="section-title">دسته‌بندی‌های محبوب</h2>
       <p class="section-sub">از میان سبک‌های مختلف، استایل خودت را پیدا کن</p>
       <div class="cat-grid">
+
+        {% for category in categories %}
         <div class="cat-card">
           <!-- Women's rack image -->
-          <img src="{% static "assets/image.jpg" %}" alt="پوشاک زنانه">
-          <div class="cat-label">زنانه</div>
+           {% if category.image %}
+            <img src="{{ category.image.url }}" alt="">
+           {% else %}
+          <img src="{% static "assets/noimage.webp" %}" alt="پوشاک زنانه">
+          {% endif %}
+          <div class="cat-label">{{ category.title }}</div>
         </div>
-        <div class="cat-card">
-          <!-- Men's shirts rack -->
-          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop" alt="پوشاک مردانه">
-          <div class="cat-label">مردانه</div>
-        </div>
-        <div class="cat-card">
-          <!-- Accessories / details -->
-          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2070&auto=format&fit=crop" alt="اکسسوری">
-          <div class="cat-label">اکسسوری</div>
-        </div>
+        {% endfor %}
+
       </div>
     </div>
   </section>
@@ -89,10 +95,8 @@
           <div class="product-img">
             {% if product.image %}
             <img src="{{ product.image.url }}" alt="">
-
             {% else %}
             <img src="{% static 'assets/noimage.webp' %}" alt="مانتو کتان" loading="lazy">
-            
             {% endif %}
           </div>
           <div class="product-info">
