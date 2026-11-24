@@ -1,0 +1,23 @@
+hello world <br>
+welcome to my website
+<br>
+<hr>
+{{ name }}
+age : {{ age }}
+
+<hr>
+<ul>
+{% for item in passedCourses %}
+
+    {% if isStaff %}
+        <li>{{item}}</li>
+
+    {% elif age < 20 %}
+
+    {% else %}
+
+
+    {% endif %}
+
+{% endfor %}
+</ul>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استایل‌لند | فروشگاه آنلاین پوشاک</title>
+  <!-- Font Awesome for icons (RTL friendly) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Vazirmatn (Persian) -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">استایل<span>لند</span></div>
+    <div class="nav-links">
+      <a href="">زنانه</a>
+      <a href="#">مردانه</a>
+      <a href="#">اکسسوری</a>
+      <a href="#">تخفیف‌ها</a>
+      <a href="#">درباره ما</a>
+    </div>
+    <div class="header-icons">
+      <i class="fas fa-search"></i>
+      <i class="fas fa-user"></i>
+      <i class="fas fa-shopping-bag"></i>
+    </div>
+  </div>
+</header>
+
+<main>
+    {{ products }}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-fire" style="margin-left: 6px;"></i> کالکشن جدید ۲۰۲۶</div>
+        <h1>استایلت را <span>متفاوت</span> بساز</h1>
+        <p>جدیدترین ترندهای پوشاک زنانه و مردانه با کیفیت بالا و قیمت مناسب. همین حالا خرید خود را شروع کن و از تخفیف‌های ویژه بهره‌مند شو.</p>
+        <button class="btn-primary">
+          <i class="fas fa-arrow-left"></i> مشاهده محصولات
+        </button>
+      </div>
+      <div class="hero-image">
+        <!-- Image from Unsplash: stylish model in urban fashion -->
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1974&auto=format&fit=crop" alt="مدل با استایل مدرن" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">دسته‌بندی‌های محبوب</h2>
+      <p class="section-sub">از میان سبک‌های مختلف، استایل خودت را پیدا کن</p>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <!-- Women's rack image -->
+          <img src="{% static "assets/image.jpg" %}" alt="پوشاک زنانه">
+          <div class="cat-label">زنانه</div>
+        </div>
+        <div class="cat-card">
+          <!-- Men's shirts rack -->
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop" alt="پوشاک مردانه">
+          <div class="cat-label">مردانه</div>
+        </div>
+        <div class="cat-card">
+          <!-- Accessories / details -->
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2070&auto=format&fit=crop" alt="اکسسوری">
+          <div class="cat-label">اکسسوری</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured">
+    <div class="container">
+      <h2 class="section-title">جدیدترین محصولات</h2>
+      <p class="section-sub">تازه‌ترین‌ها را اول ببین، قبل از اینکه تموم بشن</p>
+      <div class="product-grid">
+        {% for product in products %}
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="">
+
+            {% else %}
+            <img src="{% static 'assets/noimage.webp' %}" alt="مانتو کتان" loading="lazy">
+            
+            {% endif %}
+          </div>
+          <div class="product-info">
+            <div class="product-name">{{ product.title }}</div>
+            <div class="product-price">{{ product.price }} <span>۱,۵۰۰,۰۰۰</span> تومان</div>
+            <button class="btn-add"><i class="fas fa-plus"></i> افزودن به سبد</button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="container">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <h2>۱۰٪ تخفیف اولین خرید</h2>
+        <p>با ثبت‌نام در خبرنامه، کد تخفیف ویژه اولین سفارش خود را دریافت کنید.</p>
+      </div>
+      <button class="btn-light">عضویت در خبرنامه <i class="fas fa-arrow-left" style="margin-right: 8px;"></i></button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="font-size: 26px;">استایل<span>لند</span></div>
+        <p>مرجع خرید آنلاین پوشاک با تنوع بالا، کیفیت تضمینی و ارسال سریع به سراسر کشور. استایل خود را با ما متفاوت کنید.</p>
+        <div class="social-icons">
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-telegram"></i>
+          <i class="fab fa-whatsapp"></i>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <a href="#">زنانه</a>
+        <a href="#">مردانه</a>
+        <a href="#">اکسسوری</a>
+        <a href="#">تخفیف‌ها</a>
+      </div>
+      <div class="footer-col">
+        <h4>خدمات مشتریان</h4>
+        <a href="#">پیگیری سفارش</a>
+        <a href="#">شرایط بازگشت</a>
+        <a href="#">سوالات متداول</a>
+        <a href="#">تماس با ما</a>
+      </div>
+      <div class="footer-col">
+        <h4>تماس با ما</h4>
+        <p style="color: #4b4b5a; margin-bottom: 12px; font-size: 15px;"><i class="fas fa-phone-alt" style="margin-left: 8px; color: #c49a6c;"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+        <p style="color: #4b4b5a; margin-bottom: 12px; font-size: 15px;"><i class="fas fa-envelope" style="margin-left: 8px; color: #c49a6c;"></i> hello@styleland.ir</p>
+        <p style="color: #4b4b5a; font-size: 15px;"><i class="fas fa-map-marker-alt" style="margin-left: 8px; color: #c49a6c;"></i> تهران، خیابان ولیعصر</p>
+      </div>
+    </div>
+    <div class="copyright">
+      تمامی حقوق برای استایل‌لند محفوظ است © ۱۴۰۵
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
