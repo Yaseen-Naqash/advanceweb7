@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    {% load static %}
+    {% load humanize %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Detail</title>
@@ -343,16 +345,16 @@
             <div class="rating-row">
                 <!-- DJANGO: product.rating (e.g. 4.2) -->
                 <span class="stars">★★★★☆</span>
-                <span>4.2 / 5</span>
+                <span>{{ product.rating }} / 5</span>
             </div>
 
             <!-- Price box -->
             <div class="price-box">
                 <!-- DJANGO: if staticDiscount or percentageDiscount > 0 -->
-                <span class="price-old">1,200,000 تومان</span>
-                <span class="discount-badge">15% off</span>
+                <span class="price-old">{{ product.price|intcomma:False }} تومان</span>
+                <span class="discount-badge">{{ product.percentageDiscount }}% off</span>
                 <!-- DJANGO: final price -->
-                <div class="price-final">999,000 <small>تومان</small></div>
+                <div class="price-final">{{ product.final_price|intcomma:False }} <small>تومان</small></div>
             </div>
 
             <!-- Stock & meta -->
@@ -464,6 +466,27 @@
         let max = parseInt(this.max);
         if (val > max) this.value = max;
     });
+
+
+    function toPersianDigits(str) {
+    return String(str).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+// Option A: Replace text nodes only (safer — won't break attributes, IDs, or input values)
+document.addEventListener('DOMContentLoaded', () => {
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+        null
+    );
+    let node;
+    while ((node = walker.nextNode())) {
+        // Skip script/style content
+        const tag = node.parentNode.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+        node.nodeValue = toPersianDigits(node.nodeValue);
+    }
+});
 </script>
 
 </body>

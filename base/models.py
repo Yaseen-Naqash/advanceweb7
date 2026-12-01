@@ -36,6 +36,12 @@ class Product(models.Model):
 
     pass    
 
+
+    @property
+    def final_price(self):
+        return self.price - ((self.price / 100 ) * self.percentageDiscount)
+
+
 class Cart(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     products = models.ManyToManyField(Product)
@@ -45,6 +51,9 @@ class Cart(models.Model):
 class CartItem(models.Model):
     product = models.ForeignKey('Product', null=True, on_delete=models.SET_NULL)
     quantity = models.IntegerField(default=1, null=True)
+
+
+    created = models.DateField(auto_now_add=True)
 
 
 class Property(models.Model):
