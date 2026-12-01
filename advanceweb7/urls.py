@@ -5,12 +5,13 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from base.views import testFunction, home
+from base.views import  home, product
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('test/', testFunction),
-    path('', home)
+    path('', home),
+    path('product/',product)
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
