@@ -1,40 +1,473 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>Product Detail</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ---------- Breadcrumb ---------- */
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 20px;
+        }
+        .breadcrumb a { color: #0a6cff; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { margin: 0 6px; }
+
+        /* ---------- Product Layout ---------- */
+        .product-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        @media (max-width: 860px) {
+            .product-wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* ---------- Gallery ---------- */
+        .gallery-main {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #eef1f4;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-main:hover img { transform: scale(1.04); }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .gallery-thumbs img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .gallery-thumbs img:hover,
+        .gallery-thumbs img.active {
+            border-color: #0a6cff;
+        }
+
+        /* ---------- Info Panel ---------- */
+        .info-panel h1 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .stars { color: #ffb400; font-size: 1.1rem; letter-spacing: 2px; }
+
+        .price-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .price-final {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e63946;
+        }
+        .price-final small { font-size: 0.9rem; font-weight: 400; color: #666; }
+
+        .discount-badge {
+            display: inline-block;
+            background: #e63946;
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* ---------- Meta / Stock ---------- */
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+            color: #555;
+        }
+        .meta-row .in-stock { color: #2e7d32; font-weight: 600; }
+        .meta-row .out-stock { color: #c62828; font-weight: 600; }
+
+        /* ---------- Properties ---------- */
+        .properties {
+            margin-bottom: 24px;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+        }
+        .properties h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .props-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .props-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .props-table td:first-child {
+            color: #777;
+            width: 40%;
+        }
+
+        /* ---------- Add to Cart ---------- */
+        .cart-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .qty-selector button {
+            background: #f3f4f6;
+            border: none;
+            width: 38px;
+            height: 42px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #333;
+        }
+        .qty-selector button:hover { background: #e5e7eb; }
+        .qty-selector input {
+            width: 50px;
+            height: 42px;
+            border: none;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+        }
+        .qty-selector input::-webkit-outer-spin-button,
+        .qty-selector input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+        .btn-add-cart {
+            flex: 1;
+            background: #0a6cff;
+            color: #fff;
+            border: none;
+            height: 44px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add-cart:hover { background: #0056d6; }
+        .btn-add-cart:disabled {
+            background: #b0b8c4;
+            cursor: not-allowed;
+        }
+
+        /* ---------- Description ---------- */
+        .section-block {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            padding: 26px 30px;
+            margin-top: 26px;
+        }
+        .section-block h2 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #0a6cff;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+        .description-text {
+            font-size: 0.95rem;
+            color: #444;
+            white-space: pre-line;
+        }
+
+        /* ---------- Comments ---------- */
+        .comment-list { list-style: none; }
+        .comment-item {
+            display: flex;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .comment-item:last-child { border-bottom: none; }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #0a6cff;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-body .author { font-weight: 600; font-size: 0.92rem; }
+        .comment-body .text { font-size: 0.9rem; color: #555; margin-top: 4px; }
+
+        /* ---------- Comment Form ---------- */
+        .comment-form { margin-top: 24px; }
+        .comment-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+        .comment-form textarea:focus { border-color: #0a6cff; }
+        .comment-form button {
+            margin-top: 10px;
+            background: #0a6cff;
+            color: #fff;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .comment-form button:hover { background: #0056d6; }
+
+        .empty-msg { color: #888; font-size: 0.9rem; font-style: italic; }
+    </style>
 </head>
 <body>
 
-{{ test }}
+<div class="container">
 
+    <!-- ============ BREADCRUMB ============ -->
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <!-- DJANGO: link to category page -->
+        <a href="#">Category</a>
+        <span>/</span>
+        <!-- DJANGO: product title -->
+        <span>Product Name</span>
+    </nav>
 
+    <!-- ============ MAIN PRODUCT ============ -->
+    <div class="product-wrapper">
 
-{% if test2 %}
+        <!-- ----- Left: Gallery ----- -->
+        <div class="gallery">
+            <div class="gallery-main">
+                <!-- DJANGO: main image URL, fallback if none -->
+                <img id="mainImage" src="https://via.placeholder.com/600" alt="Product image">
+            </div>
 
-<h1>hello world</h1>
+            <!-- DJANGO: loop over product.images.all -->
+            <div class="gallery-thumbs">
+                <img class="active" src="https://via.placeholder.com/150" alt="thumb" onclick="changeImage(this)">
+                <img src="https://via.placeholder.com/150/eee" alt="thumb" onclick="changeImage(this)">
+                <img src="https://via.placeholder.com/150/ddd" alt="thumb" onclick="changeImage(this)">
+            </div>
+        </div>
 
-{% elif test > 15 %}
+        <!-- ----- Right: Info ----- -->
+        <div class="info-panel">
+            <!-- DJANGO: product.title -->
+            <h1>Product Title</h1>
 
+            <!-- Rating -->
+            <div class="rating-row">
+                <!-- DJANGO: product.rating (e.g. 4.2) -->
+                <span class="stars">★★★★☆</span>
+                <span>4.2 / 5</span>
+            </div>
 
+            <!-- Price box -->
+            <div class="price-box">
+                <!-- DJANGO: if staticDiscount or percentageDiscount > 0 -->
+                <span class="price-old">1,200,000 تومان</span>
+                <span class="discount-badge">15% off</span>
+                <!-- DJANGO: final price -->
+                <div class="price-final">999,000 <small>تومان</small></div>
+            </div>
 
-{% else %}
+            <!-- Stock & meta -->
+            <div class="meta-row">
+                <!-- DJANGO: if product.isStock and product.quantity > 0 -->
+                <span class="in-stock">✔ In stock (12 available)</span>
+                <!-- DJANGO: else -->
+                <span class="out-stock">✘ Out of stock</span>
 
-{% endif %}
+                <!-- DJANGO: if product.expiration -->
+                <span>⏳ Expires: 2025-12-01</span>
+            </div>
 
-<ul>
-    {% for x in list %}
+            <!-- Properties -->
+            <!-- DJANGO: if product.property_set.all -->
+            <div class="properties">
+                <h3>Specifications</h3>
+                <table class="props-table">
+                    <!-- DJANGO: loop over properties -->
+                    <tr><td>Color</td><td>Black</td></tr>
+                    <tr><td>Weight</td><td>1.2 kg</td></tr>
+                    <tr><td>Material</td><td>Metal</td></tr>
+                </table>
+            </div>
 
+            <!-- Add to cart -->
+            <form method="post" action="#">
+                <!-- DJANGO: {% csrf_token %} -->
+                <div class="cart-row">
+                    <div class="qty-selector">
+                        <button type="button" onclick="changeQty(-1)">−</button>
+                        <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="12">
+                        <button type="button" onclick="changeQty(1)">+</button>
+                    </div>
+                    <button type="submit" class="btn-add-cart">Add to Cart</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-    <li>{{x}}</li>
+    <!-- ============ DESCRIPTION ============ -->
+    <section class="section-block">
+        <h2>Description</h2>
+        <!-- DJANGO: product.description -->
+        <div class="description-text">
+            This is a detailed description of the product.
+            Replace this text with your Django variable.
+        </div>
+    </section>
 
+    <!-- ============ COMMENTS ============ -->
+    <section class="section-block">
+        <h2>Comments</h2>
 
-    {% endfor %}
-</ul>
+        <!-- DJANGO: if product.comment_set.all -->
+        <ul class="comment-list">
+            <!-- DJANGO: loop over comments -->
+            <li class="comment-item">
+                <div class="avatar">A</div>
+                <div class="comment-body">
+                    <!-- DJANGO: comment.user.username -->
+                    <div class="author">Ali</div>
+                    <!-- DJANGO: comment.text -->
+                    <div class="text">Great product! Really satisfied.</div>
+                </div>
+            </li>
+            <li class="comment-item">
+                <div class="avatar">S</div>
+                <div class="comment-body">
+                    <div class="author">Sara</div>
+                    <div class="text">Fast shipping, good quality.</div>
+                </div>
+            </li>
+        </ul>
 
-    
+        <!-- DJANGO: {% empty %} -->
+        <p class="empty-msg">No comments yet. Be the first to comment!</p>
+
+        <!-- Comment form -->
+        <form class="comment-form" method="post" action="#">
+            <!-- DJANGO: {% csrf_token %} -->
+            <textarea name="text" placeholder="Write your comment..." required></textarea>
+            <button type="submit">Submit Comment</button>
+        </form>
+    </section>
+
+</div>
+
+<script>
+    // ---- Gallery thumb switching ----
+    function changeImage(thumb) {
+        document.getElementById('mainImage').src = thumb.src.replace('150', '600');
+        document.querySelectorAll('.gallery-thumbs img').forEach(i => i.classList.remove('active'));
+        thumb.classList.add('active');
+    }
+
+    // ---- Quantity +/- ----
+    function changeQty(delta) {
+        const input = document.getElementById('qtyInput');
+        let val = parseInt(input.value) || 1;
+        let max = parseInt(input.max) || 999;
+        val += delta;
+        if (val < 1) val = 1;
+        if (val > max) val = max;
+        input.value = val;
+    }
+
+    // ---- Manual qty typing guard ----
+    document.getElementById('qtyInput').addEventListener('input', function () {
+        let val = parseInt(this.value);
+        if (isNaN(val) || val < 1) this.value = 1;
+        let max = parseInt(this.max);
+        if (val > max) this.value = max;
+    });
+</script>
+
 </body>
 </html>

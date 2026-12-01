@@ -70,3 +70,6 @@ class Category(models.Model):
 class Banner(models.Model):
     title = models.CharField(max_length=127, null=True)
     image = models.ImageField(upload_to='Banners', null=True, blank=True)
+    active = models.BooleanField(default=False)
+
+    

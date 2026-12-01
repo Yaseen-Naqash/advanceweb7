@@ -14,4 +14,10 @@ admin.site.register(Product, ProductAdmin)
 admin.site.register(ProductImage)
 
 admin.site.register(Category)
-admin.site.register(Banner)
+
+class BannerAdmin(admin.ModelAdmin):
+    list_display = ['title', 'active']
+
+    list_editable = ['active']
+    pass
+admin.site.register(Banner, BannerAdmin)

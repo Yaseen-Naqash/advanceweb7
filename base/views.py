@@ -1,30 +1,26 @@
 from django.shortcuts import render
-from .models import Product, Category
+from .models import Product, Category,Banner
 # Create your views here.
 
 def home(request):
 
-
-
+    categories = Category.objects.all()
     products = Product.objects.all()
-    context = {
-        'products': products
-    }
+    banner = Banner.objects.get(active = True)
 
+
+
+    context = {
+        'products': products,
+        'categories': categories,
+        'banner': banner,
+    }
     return render(request, 'home.html', context)
 
 
 def product(request):
 
-    if True:{
-
-    }
-
-
-
     context = {
-        'test': 12,
-        'test2' : True,
-        'list': ['orange', 'apple', 'cherry']
+
     }
     return render(request, 'product.html', context)
