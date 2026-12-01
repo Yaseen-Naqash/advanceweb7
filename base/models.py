@@ -39,7 +39,7 @@ class Product(models.Model):
 
     @property
     def final_price(self):
-        return self.price - ((self.price / 100 ) * self.percentageDiscount)
+        return int(self.price - ((self.price / 100 ) * self.percentageDiscount))
 
 
 class Cart(models.Model):
@@ -66,6 +66,8 @@ class Comment(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     text = models.TextField(max_length=2047, null=True)
     product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
+
+    visible = models.BooleanField(default=False)
 
 class ProductImage(models.Model):
     image = models.ImageField(upload_to='productsImages', null=True)

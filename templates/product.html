@@ -325,7 +325,11 @@
         <div class="gallery">
             <div class="gallery-main">
                 <!-- DJANGO: main image URL, fallback if none -->
-                <img id="mainImage" src="https://via.placeholder.com/600" alt="Product image">
+                {% if product.image %}
+                    <img id="mainImage" src="{{ product.image.url }}" alt="Product image">
+                {% else %}
+                    <img id="mainImage" src="{% static 'assets/noimage.webp' %}" alt="Product image">
+                {% endif %}
             </div>
 
             <!-- DJANGO: loop over product.images.all -->
@@ -359,13 +363,21 @@
 
             <!-- Stock & meta -->
             <div class="meta-row">
-                <!-- DJANGO: if product.isStock and product.quantity > 0 -->
-                <span class="in-stock">✔ In stock (12 available)</span>
-                <!-- DJANGO: else -->
+
+                {% if product.isStock %}
+                <span class="in-stock">✔ In stock ({{product.quantity}} available)</span>
+
+                {% else %}
                 <span class="out-stock">✘ Out of stock</span>
 
+                {% endif %}
+                <!-- DJANGO: if product.isStock and product.quantity > 0 -->
+                <!-- DJANGO: else -->
+
                 <!-- DJANGO: if product.expiration -->
-                <span>⏳ Expires: 2025-12-01</span>
+                 
+                <span> {{ product.created|timesince  }}</span>
+                ⏳ created:
             </div>
 
             <!-- Properties -->
@@ -399,8 +411,7 @@
         <h2>Description</h2>
         <!-- DJANGO: product.description -->
         <div class="description-text">
-            This is a detailed description of the product.
-            Replace this text with your Django variable.
+            {{ product.description }}
         </div>
     </section>
 
