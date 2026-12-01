@@ -10,7 +10,8 @@ from base.views import  home, product
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home),
-    path('product/',product)
+    path('product/<int:pk>/',product, name='product_url')
+
 
 ]
 

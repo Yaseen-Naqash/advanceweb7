@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, ProductImage, Category, Banner
+from .models import Product, ProductImage, Category, Banner, Comment
 # Register your models here.
 class ProductAdmin(admin.ModelAdmin):
     search_fields = ['title', 'description']
@@ -21,3 +21,6 @@ class BannerAdmin(admin.ModelAdmin):
     list_editable = ['active']
     pass
 admin.site.register(Banner, BannerAdmin)
+
+
+admin.site.register(Comment)

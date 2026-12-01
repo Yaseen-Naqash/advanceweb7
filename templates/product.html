@@ -337,7 +337,7 @@
         <!-- ----- Right: Info ----- -->
         <div class="info-panel">
             <!-- DJANGO: product.title -->
-            <h1>Product Title</h1>
+            <h1>{{ product.title }}</h1>
 
             <!-- Rating -->
             <div class="rating-row">
@@ -380,7 +380,6 @@
 
             <!-- Add to cart -->
             <form method="post" action="#">
-                <!-- DJANGO: {% csrf_token %} -->
                 <div class="cart-row">
                     <div class="qty-selector">
                         <button type="button" onclick="changeQty(-1)">−</button>
@@ -428,12 +427,10 @@
             </li>
         </ul>
 
-        <!-- DJANGO: {% empty %} -->
         <p class="empty-msg">No comments yet. Be the first to comment!</p>
 
         <!-- Comment form -->
         <form class="comment-form" method="post" action="#">
-            <!-- DJANGO: {% csrf_token %} -->
             <textarea name="text" placeholder="Write your comment..." required></textarea>
             <button type="submit">Submit Comment</button>
         </form>

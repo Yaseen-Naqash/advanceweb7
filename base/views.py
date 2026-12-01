@@ -18,9 +18,17 @@ def home(request):
     return render(request, 'home.html', context)
 
 
-def product(request):
+def product(request,pk):
+    print(pk)
+
+
+
+    product = Product.objects.get(id=pk)
 
     context = {
+        'product':product,
+
+
 
     }
     return render(request, 'product.html', context)
