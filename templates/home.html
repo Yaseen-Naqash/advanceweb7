@@ -67,18 +67,12 @@
       <p class="section-sub">از میان سبک‌های مختلف، استایل خودت را پیدا کن</p>
       <div class="cat-grid">
 
-        {% for category in categories %}
         <div class="cat-card">
           <!-- Women's rack image -->
-           {% if category.image %}
-            <img src="{{ category.image.url }}" alt="">
-           {% else %}
           <img src="{% static "assets/noimage.webp" %}" alt="پوشاک زنانه">
-          {% endif %}
-          <div class="cat-label">{{ category.title }}</div>
+          <div class="cat-label">test</div>
         </div>
-        {% endfor %}
-
+s
       </div>
     </div>
   </section>
