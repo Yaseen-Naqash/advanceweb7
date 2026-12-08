@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Register · No JS</title>
+  <style>
+    /* global reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7fb 0%, #e9eef4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card */
+    .register-card {
+      background: #ffffff;
+      max-width: 440px;
+      width: 100%;
+      padding: 2.5rem 2rem 2rem;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0, 20, 40, 0.2), 0 8px 12px -4px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+    }
+
+    .register-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* heading */
+    h1 {
+      font-size: 1.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b1e32;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .subhead {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5f6c7e;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 1rem;
+    }
+
+    /* form structure */
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e2e44;
+      letter-spacing: 0.01em;
+      padding-left: 0.2rem;
+    }
+
+    .input-group input {
+      background: #f9fcff;
+      border: 1.5px solid #dbe4ee;
+      border-radius: 18px;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      color: #0f1c2c;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+      width: 100%;
+    }
+
+    .input-group input:focus {
+      border-color: #3b7cbf;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(59, 124, 191, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .input-group input::placeholder {
+      color: #a3b3c7;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    /* two-column row for first/last name */
+    .row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .row .input-group {
+      flex: 1;
+    }
+
+    /* field hint */
+    .field-hint {
+      font-size: 0.75rem;
+      color: #718096;
+      margin-top: 0.2rem;
+      padding-left: 0.2rem;
+    }
+
+    /* register button */
+    .register-btn {
+      background: #1e3b5a;
+      border: none;
+      border-radius: 40px;
+      padding: 0.95rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px -6px rgba(20, 50, 80, 0.35);
+      margin-top: 0.5rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .register-btn:hover {
+      background: #15324b;
+      box-shadow: 0 12px 22px -8px rgba(20, 50, 80, 0.45);
+    }
+
+    .register-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px -4px rgba(20, 50, 80, 0.4);
+      background: #0f283c;
+    }
+
+    .register-btn:focus-visible {
+      outline: 3px solid #8bb9e0;
+      outline-offset: 3px;
+    }
+
+    /* link to login */
+    .login-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #5f6c7e;
+    }
+
+    .login-link a {
+      color: #1e3b5a;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .login-link a:hover {
+      border-bottom-color: #1e3b5a;
+    }
+
+    /* footer note */
+    .footer-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #8b9aad;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.2rem;
+    }
+
+    .no-js-note {
+      background: #f0f4fa;
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      color: #4b5d73;
+      display: inline-block;
+      margin: 0 auto 0.2rem;
+      text-align: center;
+      border: 1px solid #d6e0eb;
+    }
+
+    .center-wrap {
+      text-align: center;
+    }
+
+    .demo-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9aaec2;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    /* small screens */
+    @media (max-width: 480px) {
+      .register-card {
+        padding: 2rem 1.5rem 1.8rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .row {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-card">
+    <h1>Create account</h1>
+    <div class="subhead">Join us — it only takes a minute</div>
+
+    <!-- 
+      Pure HTML/CSS registration form – no JavaScript.
+      Uses standard form submission (method="post").
+      Replace `action` with your registration endpoint for real use.
+    -->
+    <form class="register-form" method="post" action="">
+      <!-- first & last name row -->
+      <div class="row">
+        <div class="input-group">
+          <label for="firstname">First name</label>
+          <input 
+            type="text" 
+            id="firstname" 
+            name="firstname" 
+            placeholder="Jane" 
+            autocomplete="given-name"
+            required
+            minlength="2"
+          >
+        </div>
+        <div class="input-group">
+          <label for="lastname">Last name</label>
+          <input 
+            type="text" 
+            id="lastname" 
+            name="lastname" 
+            placeholder="Doe" 
+            autocomplete="family-name"
+            required
+            minlength="2"
+          >
+        </div>
+      </div>
+
+      <!-- email -->
+      <div class="input-group">
+        <label for="email">Email address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="jane@example.com" 
+          autocomplete="email"
+          required
+        >
+        <div class="field-hint">We'll never share your email.</div>
+      </div>
+
+      <!-- username -->
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          placeholder="janedoe" 
+          autocomplete="username"
+          required
+          minlength="3"
+          pattern="[A-Za-z0-9_\-]+"
+          title="Only letters, numbers, underscores, and hyphens are allowed."
+        >
+        <div class="field-hint">At least 3 characters — letters, numbers, _ or -</div>
+      </div>
+
+      <!-- password -->
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="••••••••" 
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
+        <div class="field-hint">Minimum 8 characters</div>
+      </div>
+
+      <!-- confirm password -->
+      <div class="input-group">
+        <label for="confirm_password">Confirm password</label>
+        <input 
+          type="password" 
+          id="confirm_password" 
+          name="confirm_password" 
+          placeholder="••••••••" 
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
+        <div class="field-hint">Must match your password</div>
+        <!-- 
+          Note: Pure HTML/CSS cannot natively check that two fields match.
+          A server-side or JS check is required for that. 
+          The `required` and `minlength` still apply.
+        -->
+      </div>
+
+      <!-- submit -->
+      <button type="submit" class="register-btn">
+        <span>Create account</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle;">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="center-wrap">
+        <div class="no-js-note">
+          ⚡ pure HTML &amp; CSS · no JavaScript
+        </div>
+      </div>
+      <div class="demo-hint">
+        (for demo – submits to same page)
+      </div>
+    </form>
+
+    <!-- link back to login -->
+    <div class="login-link">
+      Already have an account? <a href="#">Log in</a>
+    </div>
+
+    <div class="footer-note">
+      By registering you agree to our terms.
+    </div>
+  </div>
+</body>
+</html>
