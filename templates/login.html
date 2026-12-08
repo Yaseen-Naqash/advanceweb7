@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simple Login · No JS</title>
-  <style>
-    /* global reset & base */
+<style>
+    /* global reset & base — brown / bisque theme */
     * {
       margin: 0;
       padding: 0;
@@ -14,7 +14,7 @@
     }
 
     body {
-      background: linear-gradient(145deg, #f5f7fb 0%, #e9eef4 100%);
+      background: linear-gradient(145deg, #fdf5e6 0%, #f5e6d3 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -24,14 +24,14 @@
 
     /* main card */
     .login-card {
-      background: #ffffff;
+      background: #fff8f0;
       max-width: 400px;
       width: 100%;
       padding: 2.5rem 2rem 2rem;
       border-radius: 28px;
-      box-shadow: 0 20px 35px -8px rgba(0, 20, 40, 0.2), 0 8px 12px -4px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 20px 35px -8px rgba(100, 60, 30, 0.2), 0 8px 12px -4px rgba(80, 50, 20, 0.08);
       transition: transform 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 245, 235, 0.8);
       backdrop-filter: blur(2px);
     }
 
@@ -44,7 +44,7 @@
       font-size: 1.95rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: #0b1e32;
+      color: #4b2e1b;
       margin-bottom: 0.5rem;
       text-align: center;
     }
@@ -52,10 +52,10 @@
     .subhead {
       text-align: center;
       font-size: 0.95rem;
-      color: #5f6c7e;
+      color: #7b5e45;
       margin-bottom: 2.2rem;
       font-weight: 400;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e5d5c0;
       padding-bottom: 1rem;
     }
 
@@ -75,32 +75,32 @@
     .input-group label {
       font-size: 0.9rem;
       font-weight: 500;
-      color: #1e2e44;
+      color: #5e3e28;
       letter-spacing: 0.01em;
       padding-left: 0.2rem;
     }
 
     .input-group input {
-      background: #f9fcff;
-      border: 1.5px solid #dbe4ee;
+      background: #fefaf5;
+      border: 1.5px solid #dcc9b2;
       border-radius: 18px;
       padding: 0.9rem 1.2rem;
       font-size: 1rem;
-      color: #0f1c2c;
+      color: #3e2c1c;
       outline: none;
       transition: all 0.2s ease;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+      box-shadow: inset 0 1px 3px rgba(100, 70, 40, 0.03);
       width: 100%;
     }
 
     .input-group input:focus {
-      border-color: #3b7cbf;
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(59, 124, 191, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.02);
+      border-color: #a77b5c;
+      background: #fffdf9;
+      box-shadow: 0 0 0 4px rgba(167, 123, 92, 0.18), inset 0 1px 3px rgba(100, 70, 40, 0.03);
     }
 
     .input-group input::placeholder {
-      color: #a3b3c7;
+      color: #b9a48f;
       font-weight: 400;
       font-size: 0.95rem;
     }
@@ -108,24 +108,24 @@
     /* username & password helper / hint */
     .field-hint {
       font-size: 0.75rem;
-      color: #718096;
+      color: #8e735c;
       margin-top: 0.2rem;
       padding-left: 0.2rem;
     }
 
     /* login button */
     .login-btn {
-      background: #1e3b5a;
+      background: #8b5e3c;
       border: none;
       border-radius: 40px;
       padding: 0.95rem 1.5rem;
       font-size: 1.1rem;
       font-weight: 600;
-      color: white;
+      color: #fff8f0;
       letter-spacing: 0.01em;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 18px -6px rgba(20, 50, 80, 0.35);
+      box-shadow: 0 8px 18px -6px rgba(100, 60, 30, 0.4);
       margin-top: 0.6rem;
       width: 100%;
       display: flex;
@@ -135,19 +135,19 @@
     }
 
     .login-btn:hover {
-      background: #15324b;
-      box-shadow: 0 12px 22px -8px rgba(20, 50, 80, 0.45);
+      background: #6f4a2e;
+      box-shadow: 0 12px 22px -8px rgba(100, 60, 30, 0.5);
     }
 
     .login-btn:active {
       transform: scale(0.98);
-      box-shadow: 0 4px 12px -4px rgba(20, 50, 80, 0.4);
-      background: #0f283c;
+      box-shadow: 0 4px 12px -4px rgba(100, 60, 30, 0.4);
+      background: #5c3d26;
     }
 
     /* focus visible for accessibility */
     .login-btn:focus-visible {
-      outline: 3px solid #8bb9e0;
+      outline: 3px solid #d4b8a0;
       outline-offset: 3px;
     }
 
@@ -156,28 +156,28 @@
       text-align: center;
       margin-top: 1.8rem;
       font-size: 0.8rem;
-      color: #8b9aad;
-      border-top: 1px solid #e2e8f0;
+      color: #a48e7a;
+      border-top: 1px solid #e5d5c0;
       padding-top: 1.2rem;
     }
 
     /* no-js validation fallback note (purely informative) */
     .no-js-note {
-      background: #f0f4fa;
+      background: #f8ede1;
       border-radius: 60px;
       padding: 0.5rem 1rem;
       font-size: 0.75rem;
-      color: #4b5d73;
+      color: #6b4e38;
       display: inline-block;
       margin: 0 auto 0.5rem;
       text-align: center;
-      border: 1px solid #d6e0eb;
+      border: 1px solid #dcc9b2;
     }
 
     .demo-hint {
       text-align: center;
       font-size: 0.75rem;
-      color: #9aaec2;
+      color: #b19782;
       margin-top: 0.5rem;
       font-style: italic;
     }
@@ -195,8 +195,8 @@
 </head>
 <body>
   <div class="login-card">
-    <h1>Welcome back</h1>
-    <div class="subhead">Sign in to continue</div>
+    <h1>خوش آمدید</h1>
+    <div class="subhead">برای ادامه وارد شوید</div>
 
     <!-- 
       Pure HTML/CSS login form – no JavaScript.
@@ -207,22 +207,22 @@
     <form class="login-form" method="post" action="">
       <!-- username field -->
       <div class="input-group">
-        <label for="username">Username</label>
+        <label for="username">نام کاربری</label>
         <input 
           type="text" 
           id="username" 
           name="username" 
-          placeholder="e.g., johndoe" 
+          placeholder="مثلاً: johndoe" 
           autocomplete="username"
           required
           minlength="3"
         >
-        <div class="field-hint">At least 3 characters</div>
+        <div class="field-hint">حداقل ۳ کاراکتر</div>
       </div>
 
       <!-- password field -->
       <div class="input-group">
-        <label for="password">Password</label>
+        <label for="password">رمز عبور</label>
         <input 
           type="password" 
           id="password" 
@@ -232,12 +232,12 @@
           required
           minlength="6"
         >
-        <div class="field-hint">Minimum 6 characters</div>
+        <div class="field-hint">حداقل ۶ کاراکتر</div>
       </div>
 
       <!-- submit button – pure HTML, no JS -->
       <button type="submit" class="login-btn">
-        <span>Log in</span>
+        <span>ورود</span>
         <!-- simple arrow icon (inline svg, no dependency) -->
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle;">
           <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -246,15 +246,15 @@
 
       <!-- small no-js badge & helper text (purely visual) -->
       <div class="no-js-note">
-        ⚡ pure HTML & CSS · no JavaScript
+        حساب کاربری ندارید؟ <a href="{% url 'register_url' %}">همین حالا ثبت‌نام کنید</a>
       </div>
       <div class="demo-hint">
-        (for demo – submits to same page)
+        (برای نمایش – به همین صفحه ارسال می‌شود)
       </div>
     </form>
 
     <div class="footer-note">
-      Secure login · password hidden
+      ورود امن · رمز عبور مخفی است
     </div>
   </div>
 </body>

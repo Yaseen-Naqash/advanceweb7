@@ -24,9 +24,11 @@
       <a href="#">درباره ما</a>
     </div>
     <div class="header-icons">
-      <i class="fas fa-search"></i>
+
       <i class="fas fa-user"></i>
       <i class="fas fa-shopping-bag"></i>
+
+      <a class="login" href="{% url 'login_url' %}">ورود</a>
     </div>
   </div>
 </header>
@@ -80,6 +82,63 @@
         {% endfor %}
 
       </div>
+    </div>
+  </section>
+
+  <!-- Search & Filter -->
+  <section class="search-filter">
+    <div class="container">
+      <form class="filter-form" method="get" action="">
+        <div class="filter-row">
+          <!-- Search input -->
+          <div class="filter-group search-group">
+            <label for="search"><i class="fas fa-search"></i> جستجو</label>
+            <input type="text" id="search" name="search" placeholder="نام محصول را وارد کنید..." value="{{ request.GET.search }}">
+          </div>
+
+          <!-- Category filter -->
+          <div class="filter-group">
+            <label for="category"><i class="fas fa-tags"></i> دسته‌بندی</label>
+            <select id="category" name="category">
+              <option value="">همه دسته‌ها</option>
+              {% for category in categories %}
+              <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Price range -->
+          <div class="filter-group">
+            <label for="min_price"><i class="fas fa-coins"></i> قیمت (تومان)</label>
+            <div class="price-range">
+              <input type="number" id="min_price" name="min_price" placeholder="از" value="{{ request.GET.min_price }}">
+              <span class="range-sep">—</span>
+              <input type="number" id="max_price" name="max_price" placeholder="تا" value="{{ request.GET.max_price }}">
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="filter-group">
+            <label for="sort"><i class="fas fa-sort"></i> مرتب‌سازی</label>
+            <select id="sort" name="sort">
+              <option value="">پیش‌فرض</option>
+              <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>جدیدترین</option>
+              <option value="cheapest" {% if request.GET.sort == 'cheapest' %}selected{% endif %}>ارزان‌ترین</option>
+              <option value="most_expensive" {% if request.GET.sort == 'most_expensive' %}selected{% endif %}>گران‌ترین</option>
+            </select>
+          </div>
+
+          <!-- Submit / reset -->
+          <div class="filter-actions">
+            <button type="submit" class="filter-btn">
+              <i class="fas fa-filter"></i> اعمال فیلتر
+            </button>
+            <a href="" class="reset-btn">
+              <i class="fas fa-undo"></i> حذف فیلترها
+            </a>
+          </div>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -160,6 +219,205 @@
     </div>
   </div>
 </footer>
+
+<!-- ===== Search & Filter Styles (inline, scoped to section) ===== -->
+<style>
+  /* Search & Filter Section */
+  .search-filter {
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .filter-form {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 1.5rem 1.8rem;
+    box-shadow: 0 8px 24px -6px rgba(0, 20, 40, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eef1f6;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 1.2rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 140px;
+    min-width: 120px;
+  }
+
+  .filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #3a4a5e;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-right: 0.2rem;
+  }
+
+  .filter-group label i {
+    color: #c49a6c;
+    font-size: 0.85rem;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    background: #f9fbfd;
+    border: 1.5px solid #dbe4ee;
+    border-radius: 14px;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #1e2e44;
+    outline: none;
+    transition: all 0.2s ease;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .filter-group input:focus,
+  .filter-group select:focus {
+    border-color: #c49a6c;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.15);
+  }
+
+  .filter-group input::placeholder {
+    color: #a3b3c7;
+    font-size: 0.85rem;
+  }
+
+  .search-group {
+    flex: 2 1 200px;
+  }
+
+  .price-range {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .price-range input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .range-sep {
+    color: #a3b3c7;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+
+  .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.1rem;
+  }
+
+  .filter-btn {
+    background: #1e3b5a;
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 16px -6px rgba(20, 50, 80, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    background: #15324b;
+    box-shadow: 0 8px 20px -6px rgba(20, 50, 80, 0.45);
+  }
+
+  .filter-btn:active {
+    transform: scale(0.98);
+    background: #0f283c;
+  }
+
+  .filter-btn:focus-visible {
+    outline: 3px solid #8bb9e0;
+    outline-offset: 3px;
+  }
+
+  .reset-btn {
+    background: transparent;
+    border: 1.5px solid #dbe4ee;
+    border-radius: 40px;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: inherit;
+    color: #5f6c7e;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .reset-btn:hover {
+    border-color: #c49a6c;
+    color: #1e3b5a;
+    background: #fdf8f3;
+  }
+
+  .reset-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .filter-form {
+      padding: 1.2rem 1.2rem;
+    }
+    .filter-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+    }
+    .filter-group {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .filter-actions {
+      justify-content: stretch;
+      margin-top: 0.3rem;
+    }
+    .filter-btn,
+    .reset-btn {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .filter-form {
+      padding: 1rem 0.9rem;
+      border-radius: 16px;
+    }
+    .price-range {
+      gap: 0.3rem;
+    }
+  }
+</style>
 
 </body>
 </html>
