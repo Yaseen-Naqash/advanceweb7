@@ -206,6 +206,7 @@
     -->
     <form class="login-form" method="post" action="">
       <!-- username field -->
+       {% csrf_token %}
       <div class="input-group">
         <label for="username">نام کاربری</label>
         <input 
@@ -213,9 +214,6 @@
           id="username" 
           name="username" 
           placeholder="مثلاً: johndoe" 
-          autocomplete="username"
-          required
-          minlength="3"
         >
         <div class="field-hint">حداقل ۳ کاراکتر</div>
       </div>
@@ -229,8 +227,7 @@
           name="password" 
           placeholder="••••••••" 
           autocomplete="current-password"
-          required
-          minlength="6"
+
         >
         <div class="field-hint">حداقل ۶ کاراکتر</div>
       </div>

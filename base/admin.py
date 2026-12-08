@@ -6,9 +6,11 @@ class ProductAdmin(admin.ModelAdmin):
     list_filter = ['isStock']
     list_display = ['title', 'price', 'quantity', 'rating']
     # readonly_fields = []
+
     # exclude = []
     # tabular inline
     pass
+
 admin.site.register(Product, ProductAdmin)
 
 admin.site.register(ProductImage)

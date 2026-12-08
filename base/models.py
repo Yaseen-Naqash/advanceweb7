@@ -25,6 +25,7 @@ class Product(models.Model):
     # pdf = models.FileField(upload_to='files', null=True)
     category = models.ForeignKey('Category', on_delete=models.SET_NULL, null=True)
     images = models.ManyToManyField('ProductImage')
+    
 
     def __str__(self):
         return self.title

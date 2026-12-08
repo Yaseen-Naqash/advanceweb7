@@ -9,7 +9,7 @@ from base.views import  home, product, login_page, register_page
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', home),
+    path('', home, name='home_url'),
     path('product/<int:pk>/',product, name='product_url'),
     path('login/', login_page, name='login_url'),
     path('register/', register_page, name='register_url'),

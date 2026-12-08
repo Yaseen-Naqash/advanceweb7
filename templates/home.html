@@ -28,7 +28,14 @@
       <i class="fas fa-user"></i>
       <i class="fas fa-shopping-bag"></i>
 
+      {% if request.user.is_authenticated %}
+      <a class="login" href="">{{ request.user }}</a>
+      {% else %}
       <a class="login" href="{% url 'login_url' %}">ورود</a>
+
+      {% endif %}
+      
+
     </div>
   </div>
 </header>
@@ -88,22 +95,24 @@
   <!-- Search & Filter -->
   <section class="search-filter">
     <div class="container">
-      <form class="filter-form" method="get" action="">
+      <form class="filter-form" method="GET" action="">
+        
         <div class="filter-row">
           <!-- Search input -->
           <div class="filter-group search-group">
             <label for="search"><i class="fas fa-search"></i> جستجو</label>
-            <input type="text" id="search" name="search" placeholder="نام محصول را وارد کنید..." value="{{ request.GET.search }}">
+            <input type="text" id="search" name="q" placeholder="نام محصول را وارد کنید..." value="{{ request.GET.search }}">
           </div>
 
           <!-- Category filter -->
           <div class="filter-group">
             <label for="category"><i class="fas fa-tags"></i> دسته‌بندی</label>
             <select id="category" name="category">
-              <option value="">همه دسته‌ها</option>
+              <option value="all">همه دسته‌ها</option>
               {% for category in categories %}
-              <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.title }}</option>
+                <option value="{{ category.id }}">{{ category.title }}</option>
               {% endfor %}
+
             </select>
           </div>
 
@@ -160,7 +169,7 @@
           </div>
           <div class="product-info">
             <div class="product-name">{{ product.title }}</div>
-            <div class="product-price">{{ product.price }} <span>۱,۵۰۰,۰۰۰</span> تومان</div>
+            <div class="product-price">{{ product.final_price }} <span>{{product.price}}</span> تومان</div>
             <a href="{% url 'product_url' product.id %}" class="btn-add"><i class="fas fa-plus"></i> افزودن به سبد</a>
           </div>
         </div>
